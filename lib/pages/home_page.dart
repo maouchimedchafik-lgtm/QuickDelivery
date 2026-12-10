@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/restaurants.dart';
+import 'search_page.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -23,6 +24,24 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
+              Card(
+  color: theme.colorScheme.surface,
+  elevation: 0,
+  clipBehavior: Clip.antiAlias,
+  child: ListTile(
+    leading: const Icon(Icons.search),
+    title: const Text('Rechercher un restaurant'),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (context) => const SearchPage(),
+        ),
+      );
+    },
+  ),
+),
+const SizedBox(height: 16),
               Container(
                 constraints: const BoxConstraints(minHeight: 220),
                 alignment: Alignment.centerLeft,
