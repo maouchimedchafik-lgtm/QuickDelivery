@@ -47,6 +47,36 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 28),
+Text(
+  'Catégories',
+  style: theme.textTheme.titleLarge?.copyWith(
+    fontWeight: FontWeight.bold,
+  ),
+),
+const SizedBox(height: 12),
+const Wrap(
+  spacing: 10,
+  runSpacing: 10,
+  children: [
+    Chip(
+      avatar: Icon(Icons.lunch_dining_outlined),
+      label: Text('Burgers'),
+    ),
+    Chip(
+      avatar: Icon(Icons.local_pizza_outlined),
+      label: Text('Pizzas'),
+    ),
+    Chip(
+      avatar: Icon(Icons.set_meal_outlined),
+      label: Text('Sushis'),
+    ),
+    Chip(
+      avatar: Icon(Icons.icecream_outlined),
+      label: Text('Desserts'),
+    ),
+  ],
+),
             ],
           ),
         ),
