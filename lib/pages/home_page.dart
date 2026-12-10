@@ -23,10 +23,21 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Container(
+                constraints: const BoxConstraints(minHeight: 220),
+                alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.primary,
                   borderRadius: BorderRadius.circular(24),
+                  image: const DecorationImage(
+  image: AssetImage('assets/images/banniere_accueil.png'),
+  fit: BoxFit.cover,
+  alignment: Alignment.centerRight,
+  colorFilter: ColorFilter.mode(
+    Color(0x33000000),
+    BlendMode.darken,
+  ),
+),
                 ),
                 child: Text(
                   'Les saveurs de ton quartier',
