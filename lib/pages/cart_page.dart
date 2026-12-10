@@ -46,7 +46,17 @@ class CartPage extends StatelessWidget {
     ),
   ],
 ),
-                        trailing: Text(entry.key.priceForQuantity(entry.value)),
+                        trailing: Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Text(entry.key.priceForQuantity(entry.value)),
+    IconButton(
+      tooltip: 'Supprimer du panier',
+      onPressed: () => cart.remove(entry.key),
+      icon: const Icon(Icons.delete_outline),
+    ),
+  ],
+),
                       ),
                     ),
                 ],

@@ -24,6 +24,11 @@ class Cart extends ChangeNotifier {
     _quantities[item] = quantity;
     notifyListeners();
   }
+  void remove(MenuItem item) {
+  if (_quantities.remove(item) != null) {
+    notifyListeners();
+  }
+}
 }
 
 final cart = Cart();
