@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/restaurants.dart';
+import 'restaurant_menu_page.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -42,12 +43,19 @@ class _SearchPageState extends State<SearchPage> {
                 },
               ),
               const SizedBox(height: 20),
-              if (results.isEmpty)
-                const Text('Aucun restaurant trouvé.'),
+              if (results.isEmpty) const Text('Aucun restaurant trouvé.'),
               for (final restaurant in results)
                 Card(
                   child: ListTile(
                     title: Text(restaurant.name),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (context) =>
+                              RestaurantMenuPage(restaurant: restaurant),
+                        ),
+                      );
+                    },
                     subtitle: Text(
                       '${restaurant.category} • ${restaurant.deliveryTime}',
                     ),

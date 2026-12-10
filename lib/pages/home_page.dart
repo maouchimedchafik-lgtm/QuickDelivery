@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../data/restaurants.dart';
+import 'restaurant_menu_page.dart';
 import 'search_page.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -25,23 +27,23 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Card(
-  color: theme.colorScheme.surface,
-  elevation: 0,
-  clipBehavior: Clip.antiAlias,
-  child: ListTile(
-    leading: const Icon(Icons.search),
-    title: const Text('Rechercher un restaurant'),
-    trailing: const Icon(Icons.chevron_right),
-    onTap: () {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (context) => const SearchPage(),
-        ),
-      );
-    },
-  ),
-),
-const SizedBox(height: 16),
+                color: theme.colorScheme.surface,
+                elevation: 0,
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: const Icon(Icons.search),
+                  title: const Text('Rechercher un restaurant'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => const SearchPage(),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
               Container(
                 constraints: const BoxConstraints(minHeight: 220),
                 alignment: Alignment.centerLeft,
@@ -50,14 +52,14 @@ const SizedBox(height: 16),
                   color: theme.colorScheme.primary,
                   borderRadius: BorderRadius.circular(24),
                   image: const DecorationImage(
-  image: AssetImage('assets/images/banniere_accueil.png'),
-  fit: BoxFit.cover,
-  alignment: Alignment.centerRight,
-  colorFilter: ColorFilter.mode(
-    Color(0x33000000),
-    BlendMode.darken,
-  ),
-),
+                    image: AssetImage('assets/images/banniere_accueil.png'),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    colorFilter: ColorFilter.mode(
+                      Color(0x33000000),
+                      BlendMode.darken,
+                    ),
+                  ),
                 ),
                 child: Text(
                   'Les saveurs de ton quartier',
@@ -68,74 +70,82 @@ const SizedBox(height: 16),
                 ),
               ),
               const SizedBox(height: 28),
-Text(
-  'Catégories',
-  style: theme.textTheme.titleLarge?.copyWith(
-    fontWeight: FontWeight.bold,
-  ),
-),
-const SizedBox(height: 12),
-const Wrap(
-  spacing: 10,
-  runSpacing: 10,
-  children: [
-    Chip(
-      avatar: Icon(Icons.lunch_dining_outlined),
-      label: Text('Burgers'),
-    ),
-    Chip(
-      avatar: Icon(Icons.local_pizza_outlined),
-      label: Text('Pizzas'),
-    ),
-    Chip(
-      avatar: Icon(Icons.set_meal_outlined),
-      label: Text('Sushis'),
-    ),
-    Chip(
-      avatar: Icon(Icons.icecream_outlined),
-      label: Text('Desserts'),
-    ),
-  ],
-),
-const SizedBox(height: 28),
-Text(
-  'Restaurants populaires',
-  style: theme.textTheme.titleLarge?.copyWith(
-    fontWeight: FontWeight.bold,
-  ),
-),
-const SizedBox(height: 12),
-for (final restaurant in restaurants)
-  Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Card(
-      color: theme.colorScheme.surface,
-      elevation: 0,
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: theme.colorScheme.primaryContainer,
-          foregroundColor: theme.colorScheme.onPrimaryContainer,
-          child: const Icon(Icons.restaurant_outlined),
-        ),
-        title: Text(restaurant.name),
-        subtitle: Text(
-          '${restaurant.category} • ${restaurant.deliveryTime}',
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.star_rounded,
-              size: 18,
-              color: theme.colorScheme.primary,
-            ),
-            const SizedBox(width: 4),
-            Text(restaurant.rating),
-          ],
-        ),
-      ),
-    ),
-  ),
+              Text(
+                'Catégories',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  Chip(
+                    avatar: Icon(Icons.lunch_dining_outlined),
+                    label: Text('Burgers'),
+                  ),
+                  Chip(
+                    avatar: Icon(Icons.local_pizza_outlined),
+                    label: Text('Pizzas'),
+                  ),
+                  Chip(
+                    avatar: Icon(Icons.set_meal_outlined),
+                    label: Text('Sushis'),
+                  ),
+                  Chip(
+                    avatar: Icon(Icons.icecream_outlined),
+                    label: Text('Desserts'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 28),
+              Text(
+                'Restaurants populaires',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (final restaurant in restaurants)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Card(
+                    color: theme.colorScheme.surface,
+                    elevation: 0,
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: theme.colorScheme.primaryContainer,
+                        foregroundColor: theme.colorScheme.onPrimaryContainer,
+                        child: const Icon(Icons.restaurant_outlined),
+                      ),
+                      title: Text(restaurant.name),
+                      subtitle: Text(
+                        '${restaurant.category} • ${restaurant.deliveryTime}',
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.star_rounded,
+                            size: 18,
+                            color: theme.colorScheme.primary,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(restaurant.rating),
+                        ],
+                      ),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (context) =>
+                                RestaurantMenuPage(restaurant: restaurant),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
