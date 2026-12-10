@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../models/menu_item.dart';
 
+import '../services/cart.dart';
+import 'cart_page.dart';
+
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({super.key, required this.item});
 
@@ -59,6 +62,17 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                             onPressed: () => setState(() => quantity++),
                             icon: const Icon(Icons.add),
                           ),
+                          const SizedBox(height: 16),
+FilledButton.icon(
+  onPressed: () {
+    cart.add(item, quantity);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (context) => const CartPage()),
+    );
+  },
+  icon: const Icon(Icons.add_shopping_cart),
+  label: const Text('Ajouter au panier'),
+),
                         ],
                       ),
                       Text(

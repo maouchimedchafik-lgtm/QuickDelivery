@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/restaurants.dart';
 import 'restaurant_menu_page.dart';
 import 'search_page.dart';
+import 'cart_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -12,7 +13,20 @@ class HomePage extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('QuickDelivery')),
+      appBar: AppBar(
+  title: const Text('QuickDelivery'),
+  actions: [
+    IconButton(
+      tooltip: 'Ouvrir le panier',
+      icon: const Icon(Icons.shopping_bag_outlined),
+      onPressed: () {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (context) => const CartPage()),
+        );
+      },
+    ),
+  ],
+),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
