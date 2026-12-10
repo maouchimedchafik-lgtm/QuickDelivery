@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/restaurants.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -77,6 +78,45 @@ const Wrap(
     ),
   ],
 ),
+const SizedBox(height: 28),
+Text(
+  'Restaurants populaires',
+  style: theme.textTheme.titleLarge?.copyWith(
+    fontWeight: FontWeight.bold,
+  ),
+),
+const SizedBox(height: 12),
+for (final restaurant in restaurants)
+  Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Card(
+      color: theme.colorScheme.surface,
+      elevation: 0,
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: theme.colorScheme.primaryContainer,
+          foregroundColor: theme.colorScheme.onPrimaryContainer,
+          child: const Icon(Icons.restaurant_outlined),
+        ),
+        title: Text(restaurant.name),
+        subtitle: Text(
+          '${restaurant.category} • ${restaurant.deliveryTime}',
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.star_rounded,
+              size: 18,
+              color: theme.colorScheme.primary,
+            ),
+            const SizedBox(width: 4),
+            Text(restaurant.rating),
+          ],
+        ),
+      ),
+    ),
+  ),
             ],
           ),
         ),
