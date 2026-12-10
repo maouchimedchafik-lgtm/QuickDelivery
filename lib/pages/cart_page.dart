@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/cart.dart';
+import 'checkout_page.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -59,6 +60,15 @@ class CartPage extends StatelessWidget {
 ),
                       ),
                     ),
+                    const SizedBox(height: 16),
+FilledButton(
+  onPressed: () {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (context) => const CheckoutPage()),
+    );
+  },
+  child: const Text('Continuer vers la livraison'),
+),
                 ],
               ),
             ),
