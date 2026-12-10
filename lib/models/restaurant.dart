@@ -1,6 +1,5 @@
 import 'menu_item.dart';
 
-
 class Restaurant {
   const Restaurant({
     required this.name,

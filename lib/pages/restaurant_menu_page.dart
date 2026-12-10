@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../models/restaurant.dart';
-
 import 'product_detail_page.dart';
 
 class RestaurantMenuPage extends StatelessWidget {
@@ -30,28 +29,47 @@ class RestaurantMenuPage extends StatelessWidget {
                 '${restaurant.category} • ${restaurant.deliveryTime}'
                 ' • Note ${restaurant.rating}/5',
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 24),
               Text('Menu', style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),
               for (final item in restaurant.menu)
                 Card(
+                  clipBehavior: Clip.antiAlias,
                   child: ListTile(
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: SizedBox(
+                        width: 64,
+                        height: 52,
+                        child: item.imagePath == null
+                            ? const Icon(Icons.restaurant_outlined)
+                            : Image.asset(
+                                item.imagePath!,
+                                fit: BoxFit.cover,
+                                alignment: item.imagePath!.endsWith(
+                                  'banniere_accueil.png',
+                                )
+                                    ? Alignment.centerRight
+                                    : Alignment.center,
+                              ),
+                      ),
+                    ),
                     title: Text(item.name),
-                    onTap: () {
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (context) => ProductDetailPage(item: item),
-    ),
-  );
-},
                     subtitle: Text(item.description),
                     trailing: Text(
                       item.displayPrice,
-                      style: theme.textTheme.titleSmall?.copyWith(
+                      style: TextStyle(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (context) => ProductDetailPage(item: item),
+                        ),
+                      );
+                    },
                   ),
                 ),
             ],
