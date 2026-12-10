@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../services/cart.dart';
 import 'order_tracking_page.dart';
+import '../services/profile.dart';
+
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
 
@@ -11,7 +13,7 @@ class CheckoutPage extends StatefulWidget {
 class _CheckoutPageState extends State<CheckoutPage> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _addressController = TextEditingController();
+  final _addressController = TextEditingController(text: deliveryAddress);
 
   @override
   void dispose() {

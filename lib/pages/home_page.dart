@@ -4,6 +4,7 @@ import '../data/restaurants.dart';
 import 'restaurant_menu_page.dart';
 import 'search_page.dart';
 import 'cart_page.dart';
+import 'profile_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -21,7 +22,20 @@ class HomePage extends StatelessWidget {
       icon: const Icon(Icons.shopping_bag_outlined),
       onPressed: () {
         Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (context) => const CartPage()),
+          MaterialPageRoute<void>(
+            builder: (context) => const CartPage(),
+          ),
+        );
+      },
+    ),
+    IconButton(
+      tooltip: 'Ouvrir le profil',
+      icon: const Icon(Icons.person_outline),
+      onPressed: () {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (context) => const ProfilePage(),
+          ),
         );
       },
     ),
