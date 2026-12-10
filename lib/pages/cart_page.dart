@@ -28,7 +28,24 @@ class CartPage extends StatelessWidget {
                     Card(
                       child: ListTile(
                         title: Text(entry.key.name),
-                        subtitle: Text('Quantité ${entry.value}'),
+                        subtitle: Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    IconButton(
+      tooltip: 'Diminuer la quantité',
+      onPressed: entry.value > 1
+          ? () => cart.setQuantity(entry.key, entry.value - 1)
+          : null,
+      icon: const Icon(Icons.remove),
+    ),
+    Text('${entry.value}'),
+    IconButton(
+      tooltip: 'Augmenter la quantité',
+      onPressed: () => cart.setQuantity(entry.key, entry.value + 1),
+      icon: const Icon(Icons.add),
+    ),
+  ],
+),
                         trailing: Text(entry.key.priceForQuantity(entry.value)),
                       ),
                     ),

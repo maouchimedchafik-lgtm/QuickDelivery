@@ -15,6 +15,15 @@ class Cart extends ChangeNotifier {
     );
     notifyListeners();
   }
+
+  void setQuantity(MenuItem item, int quantity) {
+    if (!_quantities.containsKey(item) || quantity < 1) {
+      return;
+    }
+
+    _quantities[item] = quantity;
+    notifyListeners();
+  }
 }
 
 final cart = Cart();
