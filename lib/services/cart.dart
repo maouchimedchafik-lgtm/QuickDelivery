@@ -29,6 +29,10 @@ class Cart extends ChangeNotifier {
     notifyListeners();
   }
 }
+void clear() {
+  _quantities.clear();
+  notifyListeners();
+}
 }
 
 final cart = Cart();

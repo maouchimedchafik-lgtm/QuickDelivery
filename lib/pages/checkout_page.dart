@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import '../services/cart.dart';
+import 'order_tracking_page.dart';
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
 
@@ -19,28 +20,44 @@ class _CheckoutPageState extends State<CheckoutPage> {
     super.dispose();
   }
 
-  void _reviewDelivery() {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
-
-    final name = _nameController.text.trim();
-    final address = _addressController.text.trim();
-
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Coordonnées de livraison'),
-        content: Text('$name\n$address'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Fermer'),
-          ),
-        ],
-      ),
-    );
+Future<void> _reviewDelivery() async {
+  if (!_formKey.currentState!.validate()) {
+    return;
   }
+
+  final name = _nameController.text.trim();
+  final address = _addressController.text.trim();
+
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Coordonnées de livraison'),
+      content: Text('$name\n$address'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Modifier'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('Confirmer la commande'),
+        ),
+      ],
+    ),
+  );
+
+  if (!mounted || confirmed != true) {
+    return;
+  }
+
+  cart.clear();
+  Navigator.of(context).pushAndRemoveUntil(
+    MaterialPageRoute<void>(
+      builder: (context) => OrderTrackingPage(address: address),
+    ),
+    (route) => route.isFirst,
+  );
+}
 
   @override
   Widget build(BuildContext context) {
