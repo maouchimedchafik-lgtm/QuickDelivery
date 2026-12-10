@@ -9,6 +9,11 @@ class MenuItem {
   final String description;
   final int priceInCents;
 
-  String get displayPrice =>
-      '${(priceInCents / 100).toStringAsFixed(2).replaceAll('.', ',')} \$';
+String get displayPrice => priceForQuantity(1);
+
+String priceForQuantity(int quantity) {
+  final totalInCents = priceInCents * quantity;
+  final total = (totalInCents / 100).toStringAsFixed(2).replaceAll('.', ',');
+  return '$total \$';
+}
 }

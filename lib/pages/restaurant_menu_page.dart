@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/restaurant.dart';
 
+import 'product_detail_page.dart';
+
 class RestaurantMenuPage extends StatelessWidget {
   const RestaurantMenuPage({super.key, required this.restaurant});
 
@@ -35,6 +37,13 @@ class RestaurantMenuPage extends StatelessWidget {
                 Card(
                   child: ListTile(
                     title: Text(item.name),
+                    onTap: () {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (context) => ProductDetailPage(item: item),
+    ),
+  );
+},
                     subtitle: Text(item.description),
                     trailing: Text(
                       item.displayPrice,
